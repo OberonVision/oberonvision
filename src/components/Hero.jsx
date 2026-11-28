@@ -59,7 +59,7 @@ export const Hero = () => {
         </div>
 
         {/* RIGHT COLUMN: 16:9 Banner Media (Video Banner) */}
-        <div className="hero-banner-media">
+        <div className="hero-banner-wrap">
           <CinematicHeroBanner />
         </div>
       </div>

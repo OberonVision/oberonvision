@@ -31,11 +31,14 @@
 }
 
 /* Banner Media Container (16:9 Aspect Ratio) */
+.hero-banner-wrap {
+  width: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+
 .hero-banner-media {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-radius: 16px;
   position: relative;
   overflow: hidden;
@@ -168,7 +171,7 @@
   }
 
   .hero-content, 
-  .hero-banner-media {
+  .hero-banner-wrap {
     flex: 1;
   }
 

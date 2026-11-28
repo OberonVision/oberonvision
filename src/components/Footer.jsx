@@ -26,7 +26,7 @@ export const Footer = () => {
       style={{
         background: 'var(--bg-footer)',
         color: footerText,
-        padding: '36px 0 22px',
+        padding: '24px 0 16px',
         borderTop: '1px solid var(--border-color)',
         position: 'relative',
       }}
@@ -36,34 +36,34 @@ export const Footer = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.4fr 1fr 1fr 1.2fr',
-            gap: '24px',
-            marginBottom: '24px',
+            gridTemplateColumns: '1.3fr 0.9fr 1.1fr 1.1fr',
+            gap: '18px',
+            marginBottom: '16px',
           }}
           className="footer-grid"
         >
-          <div>
-            <div style={{ marginBottom: '10px' }}>
+          <div className="footer-brand-col">
+            <div style={{ marginBottom: '6px' }}>
               <Logo size="small" onDark />
             </div>
-            <p style={{ fontSize: '0.84rem', color: footerMuted, lineHeight: 1.5, maxWidth: '290px', marginBottom: '10px' }}>
-              Technology, design, and creative stories—built for businesses ready to stand out.
+            <p style={{ fontSize: '0.8rem', color: footerMuted, lineHeight: 1.45, maxWidth: '260px', marginBottom: '6px' }}>
+              Technology, design, and creative stories built to stand out.
             </p>
-            <span style={{ fontSize: '0.78rem', fontStyle: 'italic', color: footerGold }}>
+            <span style={{ fontSize: '0.75rem', fontStyle: 'italic', color: footerGold }}>
               &quot;Engineering the Next Possibility.&quot;
             </span>
           </div>
 
           <div>
-            <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: footerText, marginBottom: '10px', fontFamily: 'var(--font-body)' }}>
+            <h4 style={{ fontSize: '0.82rem', fontWeight: 700, color: footerText, marginBottom: '8px', fontFamily: 'var(--font-body)' }}>
               Quick Links
             </h4>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {quickLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    style={{ fontSize: '0.82rem', color: footerMuted, transition: 'color 0.25s ease' }}
+                    style={{ fontSize: '0.78rem', color: footerMuted, transition: 'color 0.25s ease' }}
                     onMouseEnter={(e) => (e.target.style.color = footerText)}
                     onMouseLeave={(e) => (e.target.style.color = footerMuted)}
                   >
@@ -75,15 +75,15 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: footerText, marginBottom: '10px', fontFamily: 'var(--font-body)' }}>
+            <h4 style={{ fontSize: '0.82rem', fontWeight: 700, color: footerText, marginBottom: '8px', fontFamily: 'var(--font-body)' }}>
               Services
             </h4>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {servicesList.map((item) => (
                 <li key={item}>
                   <a
                     href="#services"
-                    style={{ fontSize: '0.82rem', color: footerMuted, transition: 'color 0.25s ease' }}
+                    style={{ fontSize: '0.78rem', color: footerMuted, transition: 'color 0.25s ease' }}
                     onMouseEnter={(e) => (e.target.style.color = footerText)}
                     onMouseLeave={(e) => (e.target.style.color = footerMuted)}
                   >
@@ -94,25 +94,25 @@ export const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: footerText, marginBottom: '10px', fontFamily: 'var(--font-body)' }}>
-              Contact Us
+          <div className="footer-contact-col">
+            <h4 style={{ fontSize: '0.82rem', fontWeight: 700, color: footerText, marginBottom: '8px', fontFamily: 'var(--font-body)' }}>
+              Contact
             </h4>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <li>
                 <a
                   href="tel:9360220140"
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: footerMuted }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.78rem', color: footerMuted }}
                 >
-                  <Phone size={14} style={{ color: footerGold }} /> 9360220140
+                  <Phone size={13} style={{ color: footerGold }} /> 9360220140
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:oberonvision@gmail.com"
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: footerMuted }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.78rem', color: footerMuted }}
                 >
-                  <Mail size={14} style={{ color: footerGold }} /> oberonvision@gmail.com
+                  <Mail size={13} style={{ color: footerGold }} /> oberonvision@gmail.com
                 </a>
               </li>
               <li>
@@ -120,11 +120,11 @@ export const Footer = () => {
                   href="https://instagram.com/oberonvison"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: footerMuted }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.78rem', color: footerMuted }}
                 >
                   <svg
-                    width="14"
-                    height="14"
+                    width="13"
+                    height="13"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -146,19 +146,19 @@ export const Footer = () => {
 
         <div
           style={{
-            paddingTop: '16px',
+            paddingTop: '12px',
             borderTop: '1px solid rgba(245, 240, 230, 0.12)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '8px',
-            fontSize: '0.78rem',
+            gap: '6px',
+            fontSize: '0.74rem',
             color: footerMuted,
           }}
         >
           <div>&copy; 2026 OberonVision. All rights reserved.</div>
-          <div>Built with ideas, design and technology.</div>
+          <div>Engineering the Next Possibility.</div>
         </div>
       </div>
 
@@ -166,16 +166,20 @@ export const Footer = () => {
         @media (max-width: 900px) {
           .footer-grid {
             grid-template-columns: 1fr 1fr !important;
-            gap: 20px !important;
+            gap: 16px !important;
           }
         }
         @media (max-width: 600px) {
           .site-footer {
-            padding: 32px 0 calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+            padding: 20px 0 calc(80px + env(safe-area-inset-bottom, 0px)) !important;
           }
           .footer-grid {
-            grid-template-columns: 1fr !important;
-            gap: 18px !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 14px !important;
+          }
+          .footer-brand-col,
+          .footer-contact-col {
+            grid-column: 1 / -1;
           }
         }
       `}</style>

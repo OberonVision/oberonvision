@@ -143,8 +143,8 @@ export const CinematicHeroBanner = () => {
       style={{
         position: 'relative',
         width: '100%',
-        height: 'auto',
-        aspectRatio: '16 / 9',
+        height: 0,
+        paddingBottom: '56.25%',
         overflow: 'hidden',
         backgroundColor: '#040706',
         borderRadius: '16px',
@@ -218,8 +218,7 @@ export const CinematicHeroBanner = () => {
       <style>{`
         @media (max-width: 768px) {
           .cinematic-hero-wrapper {
-            aspect-ratio: 16 / 9 !important;
-            border-radius: 16px !important;
+            border-radius: 14px !important;
           }
         }
       `}</style>
