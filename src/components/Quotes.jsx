@@ -33,10 +33,10 @@ export const Quotes = () => {
           <div className="section-badge" style={{ justifyContent: 'center' }}>
             Our Journey Together
           </div>
-          <h2 className="section-title">Your Vision + Our Expertise = Something Built Together.</h2>
+          <h2 className="section-title">Your Vision + Our Craft = Built Right.</h2>
           <p className="section-subtitle" style={{ margin: '0 auto 36px' }}>
-            Every project begins with an idea. We listen, understand the direction, shape the possibilities and work
-            together to turn that idea into something people can actually experience.
+            Every solid build starts with a straight conversation. You bring the direction—we help shape it, sharpen
+            it, and turn it into something people actually want to experience.
           </p>
 
           <div

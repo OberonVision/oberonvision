@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles, Phone, Mail, Send, CheckCircle2, MessageSquare } from 'lucide-react';
+import { Sparkles, Phone, Mail, Send, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -8,33 +8,111 @@ export const Contact = () => {
     phone: '',
     service: 'Web Development',
     message: '',
+    honeypot: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const validateForm = () => {
+    if (formData.name.trim().length < 2) {
+      return 'Please enter your name (at least 2 characters).';
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      return 'Please enter a valid email address.';
+    }
+    const digitsOnly = formData.phone.replace(/\D/g, '');
+    if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+      return 'Please enter a valid phone number.';
+    }
+    if (formData.message.trim().length < 10) {
+      return 'Please share a brief note about your project (at least 10 characters).';
+    }
+    return '';
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
+
+    // Silent drop if spam honeypot field is filled
+    if (formData.honeypot) {
+      return;
+    }
+
+    const validationError = validateForm();
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/oberonvision@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          service: formData.service,
+          message: formData.message.trim(),
+          _subject: `New OberonVision Enquiry: ${formData.service}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === 'false' || result.success === false) {
+        throw new Error(result.message || 'Unable to send your enquiry right now.');
+      }
+
       setSubmitted(true);
-    }, 600);
+    } catch (err) {
+      setErrorMsg(
+        err?.message ||
+          'We could not deliver your enquiry automatically. Please reach out directly via WhatsApp, phone, or email.'
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrorMsg('');
     setFormData({
       name: '',
       email: '',
       phone: '',
       service: 'Web Development',
       message: '',
+      honeypot: '',
     });
   };
 
+  const inputStyle = {
+    width: '100%',
+    padding: '13px 14px',
+    borderRadius: '12px',
+    background: 'var(--bg-secondary)',
+    border: '1px solid var(--border-color)',
+    color: 'var(--text-primary)',
+    outline: 'none',
+  };
+
   return (
-    <section id="contact" style={{ padding: '80px 0', background: 'var(--bg-secondary)', position: 'relative' }} className="contact-section">
+    <section
+      id="contact"
+      style={{ padding: '84px 0', background: 'var(--bg-primary)', position: 'relative' }}
+      className="contact-section"
+    >
       <div className="container">
         <div
           style={{
@@ -47,18 +125,24 @@ export const Contact = () => {
         >
           <div>
             <div className="section-badge">
-              <Sparkles size={14} /> Get In Touch
+              <Sparkles size={14} /> Start a Project
             </div>
-            <h2 className="section-title">Let&apos;s Build Something Together.</h2>
-            <p style={{ fontSize: 'clamp(0.95rem, 2.5vw, 1.05rem)', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '32px' }}>
-              Have an idea, a business challenge or simply a project you would like to explore? Tell us what you have in
-              mind. We&apos;ll take the time to understand your requirements and discuss how we can move forward.
+            <h2 className="section-title">Got an Idea? Let&apos;s Talk.</h2>
+            <p
+              style={{
+                fontSize: '1rem',
+                color: 'var(--text-secondary)',
+                lineHeight: 1.65,
+                marginBottom: '32px',
+              }}
+            >
+              Whether it&apos;s a website, mobile app, interface redesign, campaign, or creative production—drop us a
+              message. No stiff sales pitch, just a clear conversation about what you want to build.
             </p>
 
-            {/* Founder Spotlight Cards */}
+            {/* Founder Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '28px' }} className="founders-grid">
               <div
-                className="glass-panel"
                 style={{
                   padding: '16px',
                   borderRadius: '16px',
@@ -73,15 +157,17 @@ export const Contact = () => {
                     textTransform: 'uppercase',
                     color: 'var(--accent-secondary)',
                     marginBottom: '4px',
+                    letterSpacing: '0.06em',
                   }}
                 >
                   Founder &amp; CEO
                 </div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>SURIYANARAYANAN</div>
+                <div style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  SURIYANARAYANAN
+                </div>
               </div>
 
               <div
-                className="glass-panel"
                 style={{
                   padding: '16px',
                   borderRadius: '16px',
@@ -96,15 +182,16 @@ export const Contact = () => {
                     textTransform: 'uppercase',
                     color: 'var(--accent-secondary)',
                     marginBottom: '4px',
+                    letterSpacing: '0.06em',
                   }}
                 >
                   Co Founder
                 </div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>VENMANI</div>
+                <div style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>VENMANI</div>
               </div>
             </div>
 
-            {/* Mobile Direct Action Buttons */}
+            {/* Direct Action Buttons */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '24px' }}>
               <a
                 href="tel:9360220140"
@@ -135,9 +222,9 @@ export const Contact = () => {
                   gap: '8px',
                   padding: '12px',
                   borderRadius: '14px',
-                  background: 'rgba(16, 185, 129, 0.12)',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  color: '#10b981',
+                  background: 'rgba(45, 138, 104, 0.14)',
+                  border: '1px solid rgba(45, 138, 104, 0.35)',
+                  color: 'var(--accent-secondary)',
                   fontWeight: 700,
                   fontSize: '0.88rem',
                 }}
@@ -163,7 +250,8 @@ export const Contact = () => {
                     width: '38px',
                     height: '38px',
                     borderRadius: '10px',
-                    background: 'rgba(49, 90, 71, 0.15)',
+                    background: 'var(--badge-bg)',
+                    border: '1px solid var(--border-color)',
                     color: 'var(--accent-primary)',
                     display: 'flex',
                     alignItems: 'center',
@@ -194,7 +282,8 @@ export const Contact = () => {
                     width: '38px',
                     height: '38px',
                     borderRadius: '10px',
-                    background: 'rgba(49, 90, 71, 0.15)',
+                    background: 'var(--badge-bg)',
+                    border: '1px solid var(--border-color)',
                     color: 'var(--accent-primary)',
                     display: 'flex',
                     alignItems: 'center',
@@ -224,7 +313,7 @@ export const Contact = () => {
 
           {/* Contact Form */}
           <div
-            className="glass-panel contact-card"
+            className="contact-card"
             style={{
               padding: '36px 32px',
               borderRadius: '24px',
@@ -234,7 +323,7 @@ export const Contact = () => {
             }}
           >
             {submitted ? (
-              <div style={{ textAlign: 'center', padding: '32px 16px', animation: 'fadeIn 0.4s ease' }}>
+              <div style={{ textAlign: 'center', padding: '32px 16px' }}>
                 <div
                   style={{
                     width: '56px',
@@ -250,12 +339,12 @@ export const Contact = () => {
                 >
                   <CheckCircle2 size={28} />
                 </div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '10px' }}>
-                  Enquiry Received!
+                <h3 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '10px' }}>
+                  Enquiry Sent
                 </h3>
-                <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.6 }}>
-                  Thank you for reaching out to OberonVision. Our founders will review your details and connect with you
-                  shortly.
+                <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.6 }}>
+                  Thanks for reaching out to OberonVision. Your message has been delivered to our team and we&apos;ll get
+                  back to you shortly.
                 </p>
                 <button
                   onClick={handleReset}
@@ -273,13 +362,47 @@ export const Contact = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
-                  Send An Enquiry
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
+                  Send an Enquiry
                 </h3>
+
+                {/* Spam Honeypot */}
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.honeypot}
+                  onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+                  style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+                  aria-hidden="true"
+                />
+
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '10px',
+                      padding: '12px 14px',
+                      borderRadius: '12px',
+                      background: 'rgba(184, 74, 74, 0.12)',
+                      border: '1px solid rgba(184, 74, 74, 0.45)',
+                      color: 'var(--text-primary)',
+                      fontSize: '0.86rem',
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px', color: '#e06c6c' }} />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
 
                 <div>
                   <label
+                    htmlFor="contact-name"
                     style={{
                       display: 'block',
                       fontSize: '0.82rem',
@@ -291,26 +414,20 @@ export const Contact = () => {
                     Your Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
-                    placeholder="e.g. John Doe"
+                    placeholder="e.g. Karthik Raja"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '13px 14px',
-                      borderRadius: '12px',
-                      background: 'var(--bg-secondary)',
-                      border: '1px solid var(--border-color)',
-                      color: 'var(--text-primary)',
-                      outline: 'none',
-                    }}
+                    style={inputStyle}
                   />
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }} className="form-row">
                   <div>
                     <label
+                      htmlFor="contact-email"
                       style={{
                         display: 'block',
                         fontSize: '0.82rem',
@@ -322,24 +439,18 @@ export const Contact = () => {
                       Email Address
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="name@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '13px 14px',
-                        borderRadius: '12px',
-                        background: 'var(--bg-secondary)',
-                        border: '1px solid var(--border-color)',
-                        color: 'var(--text-primary)',
-                        outline: 'none',
-                      }}
+                      style={inputStyle}
                     />
                   </div>
                   <div>
                     <label
+                      htmlFor="contact-phone"
                       style={{
                         display: 'block',
                         fontSize: '0.82rem',
@@ -351,26 +462,20 @@ export const Contact = () => {
                       Phone Number
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
                       placeholder="9360220140"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '13px 14px',
-                        borderRadius: '12px',
-                        background: 'var(--bg-secondary)',
-                        border: '1px solid var(--border-color)',
-                        color: 'var(--text-primary)',
-                        outline: 'none',
-                      }}
+                      style={inputStyle}
                     />
                   </div>
                 </div>
 
                 <div>
                   <label
+                    htmlFor="contact-service"
                     style={{
                       display: 'block',
                       fontSize: '0.82rem',
@@ -382,22 +487,14 @@ export const Contact = () => {
                     Service Required
                   </label>
                   <select
+                    id="contact-service"
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '13px 14px',
-                      borderRadius: '12px',
-                      background: 'var(--bg-secondary)',
-                      border: '1px solid var(--border-color)',
-                      color: 'var(--text-primary)',
-                      outline: 'none',
-                    }}
+                    style={inputStyle}
                   >
                     <option value="Web Development">Web Development</option>
                     <option value="Mobile App Development">Mobile App Development</option>
-                    <option value="UI/UX Design">UI / UX Design</option>
-                    <option value="Data Analytics">Data Analytics</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
                     <option value="Digital Marketing">Digital Marketing</option>
                     <option value="Creative & Freelance Services">Creative &amp; Freelance Services</option>
                   </select>
@@ -405,6 +502,7 @@ export const Contact = () => {
 
                 <div>
                   <label
+                    htmlFor="contact-message"
                     style={{
                       display: 'block',
                       fontSize: '0.82rem',
@@ -416,21 +514,13 @@ export const Contact = () => {
                     Project Details / Message
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={3}
                     required
-                    placeholder="Tell us about your project requirements..."
+                    placeholder="Tell us about what you're looking to build..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '13px 14px',
-                      borderRadius: '12px',
-                      background: 'var(--bg-secondary)',
-                      border: '1px solid var(--border-color)',
-                      color: 'var(--text-primary)',
-                      outline: 'none',
-                      resize: 'none',
-                    }}
+                    style={{ ...inputStyle, resize: 'none' }}
                   />
                 </div>
 
@@ -451,6 +541,7 @@ export const Contact = () => {
                     boxShadow: 'var(--card-shadow)',
                     transition: 'all 0.3s ease',
                     marginTop: '6px',
+                    opacity: loading ? 0.75 : 1,
                   }}
                 >
                   {loading ? (
@@ -470,7 +561,7 @@ export const Contact = () => {
       <style>{`
         @media (max-width: 900px) {
           .contact-section {
-            padding: 50px 0 !important;
+            padding: 54px 0 !important;
           }
           .contact-grid {
             grid-template-columns: 1fr !important;

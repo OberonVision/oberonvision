@@ -1,4 +1,4 @@
-export const Logo = ({ size = 'medium', className = '' }) => {
+export const Logo = ({ size = 'medium', className = '', onDark = false }) => {
   const pixelSize = { small: 32, medium: 42, large: 56 }[size] || 42;
 
   return (
@@ -34,7 +34,7 @@ export const Logo = ({ size = 'medium', className = '' }) => {
           fontWeight: 800,
           fontSize: `${pixelSize * 0.52}px`,
           letterSpacing: '-0.02em',
-          color: 'var(--text-primary)',
+          color: onDark ? '#f5f0e6' : 'var(--text-primary)',
           transition: 'color 0.6s ease',
           display: 'flex',
           alignItems: 'center',
@@ -42,7 +42,7 @@ export const Logo = ({ size = 'medium', className = '' }) => {
         }}
       >
         <span>Oberon</span>
-        <span style={{ color: 'var(--accent-primary)', transition: 'color 0.6s ease' }}>Vision</span>
+        <span style={{ color: onDark ? '#c8a96e' : 'var(--accent-primary)', transition: 'color 0.6s ease' }}>Vision</span>
       </span>
     </div>
   );

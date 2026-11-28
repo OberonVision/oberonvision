@@ -60,7 +60,7 @@ export const Industries = () => {
       id: 'manufacturing',
       name: 'Manufacturing & Industrial',
       icon: <Factory size={22} />,
-      desc: 'Product catalog platforms, machinery specification showcases, international B2B lead generation, and data analytics dashboards.',
+      desc: 'Product catalog platforms, machinery specification showcases, and clear B2B digital storefronts.',
     },
     {
       id: 'realestate',
@@ -138,7 +138,8 @@ export const Industries = () => {
                   width: '42px',
                   height: '42px',
                   borderRadius: '12px',
-                  background: 'rgba(49, 90, 71, 0.15)',
+                  background: 'var(--badge-bg)',
+                  border: '1px solid var(--border-color)',
                   color: 'var(--accent-primary)',
                   display: 'flex',
                   alignItems: 'center',
@@ -195,6 +196,7 @@ export const Industries = () => {
             >
               <button
                 onClick={() => setSelectedIndustry(null)}
+                aria-label="Close industry details"
                 style={{
                   position: 'absolute',
                   top: '16px',

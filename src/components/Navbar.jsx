@@ -18,9 +18,9 @@ export const Navbar = () => {
 
   const navLinks = [
     { label: 'Home', href: '#home' },
-    { label: 'Services', href: '#services' },
-    { label: 'Industries', href: '#industries' },
     { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Work', href: '#work' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -206,7 +206,7 @@ export const Navbar = () => {
                     display: 'block',
                     padding: '8px 12px',
                     borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.03)',
+                    background: 'var(--pill-bg)',
                   }}
                 >
                   {link.label}

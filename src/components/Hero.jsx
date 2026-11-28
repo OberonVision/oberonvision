@@ -12,16 +12,16 @@ export const Hero = () => {
         {/* LEFT COLUMN: Content, Typography & Buttons */}
         <div className="hero-content">
           <div className="hero-badge">
-            Digital Architecture • Creative Engineering
+            Engineering the Next Possibility
           </div>
 
           <h1 className="hero-title">
-            Turn Your Ideas Into <span className="highlight">Digital Reality.</span>
+            Technology, Design &amp; <span className="highlight">Creative Craft.</span>
           </h1>
 
           <p className="hero-description">
-            We design, develop, and deliver high-impact digital experiences that help businesses build stronger brands,
-            connect with customers, and scale with confidence.
+            We build software, shape interfaces, and produce creative stories that help businesses stand out and move
+            forward.
           </p>
 
           {/* Responsive Action Buttons */}
@@ -50,10 +50,10 @@ export const Hero = () => {
               <CheckCircle2 size={14} style={{ color: 'var(--accent-secondary)' }} /> Web &amp; Mobile
             </div>
             <div className="hero-trust-item">
-              <CheckCircle2 size={14} style={{ color: 'var(--accent-secondary)' }} /> UI/UX Architecture
+              <CheckCircle2 size={14} style={{ color: 'var(--accent-secondary)' }} /> UI/UX Design
             </div>
             <div className="hero-trust-item">
-              <CheckCircle2 size={14} style={{ color: 'var(--accent-secondary)' }} /> Analytics &amp; SEO
+              <CheckCircle2 size={14} style={{ color: 'var(--accent-secondary)' }} /> Marketing &amp; Creative
             </div>
           </div>
         </div>
@@ -79,23 +79,23 @@ export const Hero = () => {
           {[
             {
               icon: <Layers size={20} style={{ color: 'var(--accent-primary)' }} />,
-              title: 'Unified Architecture',
-              desc: 'Seamless synergy across web, mobile, analytics & marketing.',
+              title: 'Everything Under One Roof',
+              desc: 'Web, mobile, design, data, marketing, and creative—all moving in sync.',
             },
             {
               icon: <Cpu size={20} style={{ color: 'var(--accent-secondary)' }} />,
-              title: 'Cinematic Visual Craft',
-              desc: 'High-fidelity motion graphics, sleek shaders & fluid UX.',
+              title: 'Built With Taste',
+              desc: 'Clean visuals, smooth motion, and interfaces that actually feel good to use.',
             },
             {
               icon: <Code size={20} style={{ color: 'var(--accent-primary)' }} />,
-              title: 'Engineering Rigor',
-              desc: 'Performant, scalable, secure applications built with precision.',
+              title: 'Zero Shortcuts',
+              desc: 'Fast, solid, and reliable builds engineered for real-world traffic.',
             },
             {
               icon: <Award size={20} style={{ color: 'var(--accent-secondary)' }} />,
-              title: 'Commercial Impact',
-              desc: 'Elevate brand perception and drive verifiable growth.',
+              title: 'Made to Move the Needle',
+              desc: 'Less noise, sharper positioning, and digital work that pulls its weight.',
             },
           ].map((item, idx) => (
             <div
@@ -117,7 +117,7 @@ export const Hero = () => {
                   width: '40px',
                   height: '40px',
                   borderRadius: '12px',
-                  background: 'rgba(255, 255, 255, 0.05)',
+                  background: 'var(--pill-bg)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

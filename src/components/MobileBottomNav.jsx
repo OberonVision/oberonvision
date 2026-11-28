@@ -8,7 +8,7 @@ export const MobileBottomNav = () => {
   const [quickActionOpen, setQuickActionOpen] = useState(false);
 
   useEffect(() => {
-    const sections = ['home', 'services', 'industries', 'about', 'contact'];
+    const sections = ['home', 'about', 'services', 'work', 'contact'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 200;
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -26,9 +26,9 @@ export const MobileBottomNav = () => {
 
   const navItems = [
     { id: 'home', label: 'Home', icon: Home, href: '#home' },
-    { id: 'services', label: 'Services', icon: Briefcase, href: '#services' },
-    { id: 'industries', label: 'Industries', icon: Grid, href: '#industries' },
     { id: 'about', label: 'About', icon: UserCheck, href: '#about' },
+    { id: 'services', label: 'Services', icon: Briefcase, href: '#services' },
+    { id: 'work', label: 'Work', icon: Grid, href: '#work' },
     { id: 'contact', label: 'Contact', icon: MessageSquare, href: '#contact' },
   ];
 

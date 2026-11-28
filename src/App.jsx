@@ -1,13 +1,12 @@
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Services from './components/Services';
-import Philosophy from './components/Philosophy';
-import Industries from './components/Industries';
 import About from './components/About';
+import Services from './components/Services';
+import Industries from './components/Industries';
+import WorkShowcase from './components/WorkShowcase';
 import Process from './components/Process';
-import Quotes from './components/Quotes';
-import DedicatedSpace from './components/DedicatedSpace';
+import Philosophy from './components/Philosophy';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -18,13 +17,12 @@ export const App = () => {
       <Navbar />
       <main>
         <Hero />
-        <Services />
-        <Philosophy />
-        <Industries />
         <About />
+        <Services />
+        <Industries />
+        <WorkShowcase />
         <Process />
-        <Quotes />
-        <DedicatedSpace />
+        <Philosophy />
         <Contact />
       </main>
       <Footer />

@@ -1,82 +1,75 @@
-import { DollarSign, Lightbulb, Target, ShieldCheck, Sliders, HeartHandshake } from 'lucide-react';
+import { Code2, Lightbulb, Palette, MessageSquare, Wrench } from 'lucide-react';
 
 export const Philosophy = () => {
   const pillars = [
     {
-      icon: <DollarSign size={22} />,
-      title: 'Affordable Approach',
-      desc: 'Transparent pricing with maximal value, giving startups and growing enterprises accessible high-end digital solutions.',
+      icon: <Code2 size={22} />,
+      title: 'Thoughtful Engineering',
+      desc: 'Clean, maintainable builds structured for speed, reliability, and long-term growth—not quick patches.',
     },
     {
       icon: <Lightbulb size={22} />,
       title: 'Creative Thinking',
-      desc: 'Tailored designs and fresh strategies rather than rigid generic templates or one-size-fits-all frameworks.',
+      desc: 'Original visual direction and storytelling that give your brand its own distinct presence.',
     },
     {
-      icon: <Target size={22} />,
-      title: 'Business-Focused Solutions',
-      desc: 'Every feature, workflow, and aesthetic detail is structured specifically to achieve your concrete business objectives.',
+      icon: <Palette size={22} />,
+      title: 'User-Focused Design',
+      desc: 'Every layout, button, and flow is built around how real people actually read, tap, and navigate.',
     },
     {
-      icon: <ShieldCheck size={22} />,
-      title: 'Reliable Support',
-      desc: 'Dependable assistance, deployment guidance, and continuous support whenever your team needs help.',
+      icon: <MessageSquare size={22} />,
+      title: 'Clear Communication',
+      desc: 'Direct, honest updates without confusing jargon. You always know what is being built and why.',
     },
     {
-      icon: <Sliders size={22} />,
-      title: 'Flexible Services',
-      desc: 'Engage with us for a single project module or bundle web, mobile, analytics, and marketing seamlessly.',
-    },
-    {
-      icon: <HeartHandshake size={22} />,
-      title: 'Long-Term Partnership',
-      desc: 'We position ourselves as your technology partner committed to evolving and scaling alongside your journey.',
+      icon: <Wrench size={22} />,
+      title: 'Practical Solutions',
+      desc: 'We focus on what genuinely helps your business operate better, attract customers, and stand out.',
     },
   ];
 
   return (
     <section
+      id="why-oberonvision"
       style={{
-        padding: '80px 0',
+        padding: '84px 0',
         background: 'var(--bg-secondary)',
         color: 'var(--text-primary)',
         position: 'relative',
-        overflow: 'hidden',
       }}
       className="philosophy-section"
     >
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 48px' }}>
+      <div className="container">
+        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 48px' }}>
           <div className="section-badge" style={{ justifyContent: 'center' }}>
-            Why Choose OberonVision?
+            Why OberonVision
           </div>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 3.2rem)', color: 'var(--text-primary)', marginBottom: '16px' }}>
-            Built Around Real Business Needs
-          </h2>
-          <p style={{ fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            We believe digital solutions should be useful, understandable, and built around real business needs. Our goal is
-            not simply to deliver a website, application or campaign, but to create something that supports your growth.
+          <h2 className="section-title">Crafted With Clarity and Intent</h2>
+          <p className="section-subtitle" style={{ margin: '0 auto' }}>
+            We combine technical discipline with creative instinct—building digital work that feels effortless to use and
+            unmistakably yours.
           </p>
         </div>
 
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '20px',
-            marginBottom: '48px',
           }}
           className="philosophy-grid"
         >
-          {pillars.map((item, idx) => (
+          {pillars.map((item) => (
             <div
-              key={idx}
-              className="glass-panel interactive-card"
+              key={item.title}
+              className="interactive-card"
               style={{
-                padding: '24px 20px',
-                borderRadius: '16px',
+                padding: '26px 22px',
+                borderRadius: 'var(--theme-border-radius)',
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-color)',
+                boxShadow: 'var(--card-shadow)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '12px',
@@ -88,7 +81,7 @@ export const Philosophy = () => {
                   width: '42px',
                   height: '42px',
                   borderRadius: '12px',
-                  background: 'rgba(216, 183, 122, 0.12)',
+                  background: 'var(--badge-bg)',
                   color: 'var(--accent-primary)',
                   display: 'flex',
                   alignItems: 'center',
@@ -99,12 +92,10 @@ export const Philosophy = () => {
                 {item.icon}
               </div>
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-primary)' }}>
                   {item.title}
                 </h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                  {item.desc}
-                </p>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{item.desc}</p>
               </div>
             </div>
           ))}
@@ -114,12 +105,11 @@ export const Philosophy = () => {
       <style>{`
         @media (max-width: 768px) {
           .philosophy-section {
-            padding: 50px 0 !important;
+            padding: 54px 0 !important;
           }
           .philosophy-grid {
             grid-template-columns: 1fr !important;
-            gap: 12px !important;
-            margin-bottom: 32px !important;
+            gap: 14px !important;
           }
         }
       `}</style>

@@ -9,7 +9,7 @@
   padding-top: 96px;
   padding-bottom: 60px;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(10, 20, 18, 0.4) 100%);
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
 }
 
 /* Base Mobile & Layout Container */
@@ -40,7 +40,7 @@
   border-radius: 16px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--border-color), 0 0 25px var(--glow-accent);
+  box-shadow: var(--card-shadow);
 }
 
 /* Typography Hierarchy */
@@ -50,12 +50,12 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 30px;
-  background: rgba(216, 183, 122, 0.12);
+  background: var(--badge-bg);
   border: 1px solid var(--border-color);
   color: var(--accent-primary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 16px;
   align-self: flex-start;
@@ -119,13 +119,13 @@
 }
 
 .btn-whatsapp {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(45, 138, 104, 0.14);
+  color: var(--accent-secondary);
+  border: 1px solid rgba(45, 138, 104, 0.35);
 }
 
 .btn-whatsapp:hover {
-  background: rgba(16, 185, 129, 0.25);
+  background: rgba(45, 138, 104, 0.22);
   transform: translateY(-2px);
 }
 
@@ -203,7 +203,7 @@
   }
 
   .hero-title {
-    font-size: 24px;
+    font-size: clamp(1.95rem, 7.5vw, 2.5rem);
     text-align: center;
   }
 

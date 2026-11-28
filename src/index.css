@@ -1,69 +1,72 @@
 :root {
-  --font-heading: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --transition-speed: 0.35s;
   --transition-cubic: cubic-bezier(0.16, 1, 0.3, 1);
   --color-charcoal: #171a18;
-  --color-deep-forest: #18352c;
-  --color-emerald: #315a47;
-  --color-warm-ivory: #f3ebdd;
-  --color-champagne: #d8b77a;
-  --color-copper: #b86f4a;
-  --color-terracotta: #a85d48;
-  --color-muted-sage: #879982;
+  --color-deep-forest: #142c22;
+  --color-emerald: #2d8a68;
+  --color-warm-ivory: #f5f0e6;
+  --color-champagne: #c8a96e;
 }
 
 :root,
 [data-theme="dark"] {
-  --bg-primary: #050a08;
-  --bg-secondary: #0a1410;
-  --bg-tertiary: #10201a;
-  --bg-card: rgba(10, 22, 17, 0.88);
-  --bg-card-hover: rgba(15, 32, 25, 0.96);
-  --bg-nav: rgba(5, 10, 8, 0.90);
-  --bg-footer: #030705;
-  --text-footer: #f0faf5;
-  --text-primary: #f5fbf7;
-  --text-secondary: #a3c2b4;
-  --text-muted: #618274;
-  --text-on-accent: #050a08;
-  --accent-primary: #d8b77a; /* Rich Champagne Gold */
-  --accent-secondary: #10b981; /* Luminous Emerald Jade */
-  --accent-highlight: #22c55e; /* Radiant Emerald */
-  --border-color: rgba(216, 183, 122, 0.18);
-  --border-active: #d8b77a;
-  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-  --card-shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(216, 183, 122, 0.2);
-  --glass-bg: rgba(10, 22, 17, 0.8);
-  --glass-border: rgba(216, 183, 122, 0.22);
-  --glow-accent: rgba(216, 183, 122, 0.22);
+  --bg-primary: #07110d;
+  --bg-secondary: #0b1914;
+  --bg-tertiary: #10241c;
+  --bg-card: #0e2019;
+  --bg-card-hover: #132920;
+  --bg-nav: rgba(7, 17, 13, 0.92);
+  --bg-footer: #040b08;
+  --text-footer: #f5f0e6;
+  --text-footer-muted: #9eb0a6;
+  --text-primary: #f5f0e6;
+  --text-secondary: #c2cbc6;
+  --text-muted: #82968b;
+  --text-on-accent: #07110d;
+  --accent-primary: #c8a96e; /* Muted Champagne Gold */
+  --accent-secondary: #2d8a68; /* Deep Emerald */
+  --accent-highlight: #34a37a;
+  --border-color: rgba(200, 169, 110, 0.16);
+  --border-active: rgba(200, 169, 110, 0.55);
+  --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --card-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.6);
+  --glass-bg: rgba(14, 32, 25, 0.92);
+  --glass-border: rgba(200, 169, 110, 0.16);
+  --glow-accent: rgba(200, 169, 110, 0.14);
+  --badge-bg: rgba(200, 169, 110, 0.10);
+  --pill-bg: rgba(245, 240, 230, 0.05);
   --theme-border-radius: 16px;
   --animation-factor: 1;
 }
 
 [data-theme="light"] {
-  --bg-primary: #f4f8f5;
-  --bg-secondary: #e6efe9;
-  --bg-tertiary: #d8e5dc;
-  --bg-card: rgba(255, 255, 255, 0.94);
-  --bg-card-hover: #ffffff;
-  --bg-nav: rgba(244, 248, 245, 0.92);
-  --bg-footer: #08110d;
-  --text-footer: #f0faf5;
-  --text-primary: #0a1a14;
-  --text-secondary: #274537;
-  --text-muted: #4e6b5d;
-  --text-on-accent: #ffffff;
-  --accent-primary: #b0893a; /* Antique Champagne Bronze */
-  --accent-secondary: #059669; /* Deep Forest Emerald */
-  --accent-highlight: #059669;
-  --border-color: rgba(176, 137, 58, 0.18);
-  --border-active: #b0893a;
-  --card-shadow: 0 8px 24px rgba(10, 36, 26, 0.07);
-  --card-shadow-hover: 0 16px 36px rgba(10, 36, 26, 0.14), 0 0 20px rgba(176, 137, 58, 0.18);
-  --glass-bg: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(176, 137, 58, 0.18);
-  --glow-accent: rgba(176, 137, 58, 0.18);
+  --bg-primary: #f6f1e7;
+  --bg-secondary: #ede5d5;
+  --bg-tertiary: #e3d9c5;
+  --bg-card: #faf6ee;
+  --bg-card-hover: #fffdf8;
+  --bg-nav: rgba(246, 241, 231, 0.94);
+  --bg-footer: #0d1d16;
+  --text-footer: #f5f0e6;
+  --text-footer-muted: #b0bfb7;
+  --text-primary: #12261d;
+  --text-secondary: #2f4a3d;
+  --text-muted: #556e61;
+  --text-on-accent: #faf6ee;
+  --accent-primary: #9c7832; /* Muted Gold */
+  --accent-secondary: #185c42; /* Deep Forest Emerald */
+  --accent-highlight: #185c42;
+  --border-color: rgba(18, 38, 29, 0.14);
+  --border-active: #9c7832;
+  --card-shadow: 0 8px 24px rgba(18, 38, 29, 0.06);
+  --card-shadow-hover: 0 14px 32px rgba(18, 38, 29, 0.11);
+  --glass-bg: #faf6ee;
+  --glass-border: rgba(18, 38, 29, 0.14);
+  --glow-accent: rgba(156, 120, 50, 0.14);
+  --badge-bg: rgba(156, 120, 50, 0.10);
+  --pill-bg: rgba(18, 38, 29, 0.05);
   --theme-border-radius: 16px;
   --animation-factor: 1;
 }
@@ -152,31 +155,33 @@ img, video {
 
 .section-badge {
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--accent-primary);
   border: 1px solid var(--border-color);
-  background: rgba(216, 183, 122, 0.12);
+  background: var(--badge-bg);
   border-radius: 30px;
   align-items: center;
   gap: 8px;
   margin-bottom: 16px;
   padding: 6px 14px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   display: inline-flex;
 }
 
 .section-title {
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin-bottom: 16px;
-  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  line-height: 1.12;
 }
 
 .section-subtitle {
   color: var(--text-secondary);
-  max-width: 680px;
+  max-width: 660px;
   margin-bottom: 40px;
-  font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+  font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+  line-height: 1.65;
 }
 
 ::-webkit-scrollbar {
