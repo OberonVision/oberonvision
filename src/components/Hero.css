@@ -194,8 +194,13 @@
    ========================================================================== */
 @media (max-width: 767px) {
   .hero-section {
+    min-height: auto;
     padding-top: 76px;
-    padding-bottom: 40px;
+    padding-bottom: 24px;
+  }
+
+  .hero-metrics-wrap {
+    margin-top: 24px !important;
   }
 
   .hero-badge {

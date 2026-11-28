@@ -67,7 +67,7 @@ export const Hero = () => {
       {/* ------------------------------------------------------------- */}
       {/* FEATURE HIGHLIGHTS & VALUE METRICS STRIP                      */}
       {/* ------------------------------------------------------------- */}
-      <div className="container" style={{ marginTop: '48px', position: 'relative', zIndex: 2 }}>
+      <div className="container hero-metrics-wrap" style={{ marginTop: '48px', position: 'relative', zIndex: 2 }}>
         <div
           style={{
             display: 'grid',
