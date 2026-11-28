@@ -218,7 +218,7 @@ export const Navbar = () => {
           {/* Quick Direct Mobile Contact Strip */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', paddingTop: '16px', borderTop: '1px solid var(--border-color)' }}>
             <a
-              href="tel:8072935820"
+              href="tel:9360220140"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -236,7 +236,7 @@ export const Navbar = () => {
               <Phone size={15} style={{ color: 'var(--accent-primary)' }} /> Call Us
             </a>
             <a
-              href="https://wa.me/918072935820?text=Hi%20OberonVision%2C%20I%20would%20like%20to%20discuss%20a%20project"
+              href="https://wa.me/919360220140?text=Hi%20OberonVision%2C%20I%20would%20like%20to%20discuss%20a%20project"
               target="_blank"
               rel="noopener noreferrer"
               style={{

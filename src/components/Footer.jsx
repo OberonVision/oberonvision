@@ -92,18 +92,18 @@ export const Footer = () => {
             <ul style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <li>
                 <a
-                  href="tel:8072935820"
+                  href="tel:9360220140"
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.88rem', color: '#A0AAA2' }}
                 >
-                  <Phone size={15} style={{ color: 'var(--accent-primary)' }} /> 8072935820
+                  <Phone size={15} style={{ color: 'var(--accent-primary)' }} /> 9360220140
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:oberonvison.tech@gmail.com"
+                  href="mailto:oberonvision@gmail.com"
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.88rem', color: '#A0AAA2' }}
                 >
-                  <Mail size={15} style={{ color: 'var(--accent-primary)' }} /> oberonvison.tech@gmail.com
+                  <Mail size={15} style={{ color: 'var(--accent-primary)' }} /> oberonvision@gmail.com
                 </a>
               </li>
               <li>

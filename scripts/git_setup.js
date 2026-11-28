@@ -12,7 +12,7 @@ async function main() {
   let gitignoreContent = '';
   try {
     gitignoreContent = fs.readFileSync(path.join(dir, '.gitignore'), 'utf8');
-  } catch {}
+  } catch { }
 
   const ignoreList = ['node_modules', '.git', 'dist'];
 
@@ -50,7 +50,7 @@ async function main() {
     dir,
     author: {
       name: 'OberonVision',
-      email: 'oberonvison.tech@gmail.com',
+      email: 'oberonvision@gmail.com',
     },
     message: 'Initial commit: Oberon Vision with 21:9 cinematic hero banner animation',
   });

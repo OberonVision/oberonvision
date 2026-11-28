@@ -100,14 +100,14 @@ export const Contact = () => {
                 >
                   Co Founder
                 </div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>ADITHYA</div>
+                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>SASIKUMAR</div>
               </div>
             </div>
 
             {/* Mobile Direct Action Buttons */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '24px' }}>
               <a
-                href="tel:8072935820"
+                href="tel:9360220140"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -125,7 +125,7 @@ export const Contact = () => {
                 <Phone size={16} style={{ color: 'var(--accent-primary)' }} /> Call Directly
               </a>
               <a
-                href="https://wa.me/918072935820?text=Hi%20OberonVision%2C%20I%20would%20like%20to%20discuss%20a%20project"
+                href="https://wa.me/919360220140?text=Hi%20OberonVision%2C%20I%20would%20like%20to%20discuss%20a%20project"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -148,7 +148,7 @@ export const Contact = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <a
-                href="mailto:oberonvison.tech@gmail.com"
+                href="mailto:oberonvision@gmail.com"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -173,7 +173,7 @@ export const Contact = () => {
                 >
                   <Mail size={18} />
                 </div>
-                oberonvison.tech@gmail.com
+                oberonvision@gmail.com
               </a>
 
               <a
@@ -353,7 +353,7 @@ export const Contact = () => {
                     <input
                       type="tel"
                       required
-                      placeholder="8072935820"
+                      placeholder="9360220140"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       style={{

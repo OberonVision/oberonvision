@@ -96,7 +96,7 @@ export const MobileBottomNav = () => {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <a
-                href="tel:8072935820"
+                href="tel:9360220140"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -126,12 +126,12 @@ export const MobileBottomNav = () => {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Direct Call</div>
-                  <div>8072935820</div>
+                  <div>9360220140</div>
                 </div>
               </a>
 
               <a
-                href="https://wa.me/918072935820?text=Hi%20OberonVision%2C%20I%20would%20like%20to%20discuss%20a%20project"
+                href="https://wa.me/919360220140?text=Hi%20OberonVision%2C%20I%20would%20like%20to%20discuss%20a%20project"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -169,7 +169,7 @@ export const MobileBottomNav = () => {
             </div>
 
             <a
-              href="mailto:oberonvison.tech@gmail.com"
+              href="mailto:oberonvision@gmail.com"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -185,7 +185,7 @@ export const MobileBottomNav = () => {
             >
               <Mail size={18} style={{ color: 'var(--accent-primary)' }} />
               <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                oberonvison.tech@gmail.com
+                oberonvision@gmail.com
               </div>
             </a>
 
