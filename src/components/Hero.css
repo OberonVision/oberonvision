@@ -5,9 +5,8 @@
 
 .hero-section {
   position: relative;
-  min-height: 100vh;
   padding-top: 96px;
-  padding-bottom: 60px;
+  padding-bottom: 48px;
   overflow: hidden;
   background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
 }
@@ -195,12 +194,12 @@
 @media (max-width: 767px) {
   .hero-section {
     min-height: auto;
-    padding-top: 76px;
-    padding-bottom: 24px;
+    padding-top: 72px;
+    padding-bottom: 16px;
   }
 
   .hero-metrics-wrap {
-    margin-top: 24px !important;
+    margin-top: 20px !important;
   }
 
   .hero-badge {

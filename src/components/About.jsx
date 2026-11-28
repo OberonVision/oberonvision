@@ -101,7 +101,7 @@ export const About = () => {
       <style>{`
         @media (max-width: 900px) {
           .about-section {
-            padding: 36px 0 48px !important;
+            padding: 28px 0 42px !important;
           }
           .about-grid {
             grid-template-columns: 1fr !important;

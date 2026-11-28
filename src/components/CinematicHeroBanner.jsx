@@ -60,7 +60,18 @@ export const CinematicHeroBanner = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    const startPlay = () => {
+    // Ensure mobile browsers (iOS Safari / Android Chrome) recognize muted + playsInline
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
+    let ended = false;
+
+    const tryPlay = () => {
+      if (ended) return;
       video.muted = true;
       const promise = video.play();
       if (promise !== undefined) {
@@ -70,43 +81,55 @@ export const CinematicHeroBanner = () => {
 
     // Freeze frame when video ends
     const handleEnded = () => {
+      ended = true;
       setHasEnded(true);
     };
 
+    const handleCanPlay = () => {
+      if (!ended && video.paused) {
+        tryPlay();
+      }
+    };
+
     video.addEventListener('ended', handleEnded);
+    video.addEventListener('canplay', handleCanPlay);
 
     // Pause video when out of viewport to preserve mobile GPU/battery
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
+            tryPlay();
+          } else if (!ended) {
             video.pause();
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.15 }
     );
 
     if (containerRef.current) {
       observer.observe(containerRef.current);
     }
 
-    startPlay();
+    tryPlay();
 
     return () => {
       observer.disconnect();
       video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('canplay', handleCanPlay);
     };
   }, []);
 
-  // Click anywhere on video to replay from start
+  // Click or tap video to start (if paused) or replay from start (if ended)
   const handleVideoClick = () => {
     const video = videoRef.current;
     if (!video) return;
-    video.currentTime = 0;
-    setHasEnded(false);
+    if (video.ended || hasEnded) {
+      video.currentTime = 0;
+      setHasEnded(false);
+    }
+    video.muted = true;
     video.play().catch(() => {});
   };
 
@@ -140,11 +163,11 @@ export const CinematicHeroBanner = () => {
       <video
         ref={videoRef}
         src="/assets/banner.mp4"
-        poster="/assets/frame_9.8.png"
+        poster="/assets/frame_9.8.webp"
         autoPlay
-        muted={true}
+        muted
         playsInline
-        preload="metadata"
+        preload="auto"
         disablePictureInPicture
         controls={false}
         controlsList="nodownload nofullscreen noremoteplayback"
