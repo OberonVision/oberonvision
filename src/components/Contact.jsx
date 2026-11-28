@@ -100,7 +100,7 @@ export const Contact = () => {
                 >
                   Co Founder
                 </div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>SASIKUMAR</div>
+                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>VENMANI</div>
               </div>
             </div>
 
