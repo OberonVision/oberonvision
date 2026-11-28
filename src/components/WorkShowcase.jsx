@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Layers, ArrowUpRight, Sparkles } from 'lucide-react';
+import Logo from './Logo';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const WorkShowcase = () => {
   const [selectedConcept, setSelectedConcept] = useState(null);
@@ -43,7 +44,7 @@ export const WorkShowcase = () => {
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 48px' }}>
           <div className="section-badge" style={{ justifyContent: 'center' }}>
-            <Layers size={14} /> Our Work
+            <Logo size="xs" emblemOnly /> Our Work
           </div>
           <h2 className="section-title">Concept Demonstrations &amp; Craft</h2>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>

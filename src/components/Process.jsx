@@ -1,4 +1,5 @@
 import { Search, ClipboardList, Compass, Code2, ShieldCheck, Rocket, LifeBuoy } from 'lucide-react';
+import Logo from './Logo';
 
 export const Process = () => {
   const steps = [
@@ -51,7 +52,7 @@ export const Process = () => {
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 52px' }}>
           <div className="section-badge" style={{ justifyContent: 'center' }}>
-            Our Development Process
+            <Logo size="xs" emblemOnly /> Our Development Process
           </div>
           <h2 className="section-title">Seven Clear Steps From Idea to Launch</h2>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>

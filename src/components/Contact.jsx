@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Sparkles, Phone, Mail, Send, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
+import Logo from './Logo';
+import { Phone, Mail, Send, CheckCircle2, MessageSquare, AlertCircle } from 'lucide-react';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -125,7 +126,7 @@ export const Contact = () => {
         >
           <div>
             <div className="section-badge">
-              <Sparkles size={14} /> Start a Project
+              <Logo size="xs" emblemOnly /> Start a Project
             </div>
             <h2 className="section-title">Got an Idea? Let&apos;s Talk.</h2>
             <p

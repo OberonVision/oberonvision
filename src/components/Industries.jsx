@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Logo from './Logo';
 import {
   GraduationCap,
   Camera,
@@ -99,7 +100,7 @@ export const Industries = () => {
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 48px' }}>
           <div className="section-badge" style={{ justifyContent: 'center' }}>
-            Industries We Serve
+            <Logo size="xs" emblemOnly /> Industries We Serve
           </div>
           <h2 className="section-title">Tailored For Diverse Business Models</h2>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>

@@ -1,4 +1,5 @@
-import { Sparkles, Compass, Eye, Target, Users } from 'lucide-react';
+import { Compass, Eye, Target, Users } from 'lucide-react';
+import Logo from './Logo';
 
 export const About = () => {
   const pillars = [
@@ -38,7 +39,7 @@ export const About = () => {
         >
           <div>
             <div className="section-badge">
-              <Sparkles size={14} /> About OberonVision
+              <Logo size="xs" emblemOnly /> About OberonVision
             </div>
             <h2 className="section-title">
               Where Engineering Meets <span style={{ color: 'var(--accent-primary)' }}>Creative Direction</span>

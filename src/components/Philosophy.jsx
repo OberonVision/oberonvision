@@ -1,4 +1,5 @@
 import { Code2, Lightbulb, Palette, MessageSquare, Wrench } from 'lucide-react';
+import Logo from './Logo';
 
 export const Philosophy = () => {
   const pillars = [
@@ -43,7 +44,7 @@ export const Philosophy = () => {
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 48px' }}>
           <div className="section-badge" style={{ justifyContent: 'center' }}>
-            Why OberonVision
+            <Logo size="xs" emblemOnly /> Why OberonVision
           </div>
           <h2 className="section-title">Crafted With Clarity and Intent</h2>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>

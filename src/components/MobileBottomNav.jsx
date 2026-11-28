@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Home, Briefcase, Grid, UserCheck, MessageSquare, Phone, Mail, Sparkles, X, Sun, Moon } from 'lucide-react';
+import { Home, Briefcase, Grid, UserCheck, MessageSquare, Phone, Mail, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import Logo from './Logo';
 
 export const MobileBottomNav = () => {
   const { isDark, isLight, toggleTheme } = useTheme();
@@ -71,7 +72,7 @@ export const MobileBottomNav = () => {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Sparkles size={18} style={{ color: 'var(--accent-primary)' }} />
+                <Logo size="xs" emblemOnly />
                 <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>
                   Quick Connect
                 </span>

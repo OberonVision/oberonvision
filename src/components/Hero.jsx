@@ -1,4 +1,5 @@
 import CinematicHeroBanner from './CinematicHeroBanner';
+import Logo from './Logo';
 import { Layers, Code, Cpu, Award, ArrowRight, MessageSquare, CheckCircle2 } from 'lucide-react';
 import './Hero.css';
 
@@ -12,7 +13,7 @@ export const Hero = () => {
         {/* LEFT COLUMN: Content, Typography & Buttons */}
         <div className="hero-content">
           <div className="hero-badge">
-            Engineering the Next Possibility
+            <Logo size="xs" emblemOnly /> Engineering the Next Possibility
           </div>
 
           <h1 className="hero-title">
